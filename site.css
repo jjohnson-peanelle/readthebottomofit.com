@@ -1,0 +1,181 @@
+/* The Bottom of It · the site's styles. Look C, Spectrum (docs/sessions/S12-website.md, decision 10).
+   The rating colors are not here: site.py adds them from templates/issue-template.html, so the site and the
+   email never differ. The issue's own content keeps the email's inline styles. Class names avoid the email
+   template's (chip, card, label, tally, bar, seg, box, top, q, col, rate, src, r-*, s-*). */
+
+:root{--ink:#1c1917;--muted:#57534e;--body:#3a4150;--line:#e7e5e4;--soft:#fafaf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;color:var(--ink);background:#ffffff}
+a{color:var(--ink)}
+a:hover{color:#6d28d9}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grad{background:linear-gradient(90deg,#6d28d9 0%,#7c3aed 35%,#0f766e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* The band of rating colors: slanted across the top of the home page, a thin thread on every other page. */
+.home{position:relative;overflow-x:hidden}
+.wash{position:absolute;left:0;top:0;right:0;height:780px;background:linear-gradient(115deg,#8b5cf6 0%,#c4b5fd 28%,#5eead4 58%,#fcd34d 88%);clip-path:polygon(0 0,100% 0,100% 26%,0 86%)}
+.thread{height:6px;background:linear-gradient(90deg,#8b5cf6 0%,#c4b5fd 30%,#5eead4 62%,#fcd34d 100%)}
+
+/* Header and footer */
+.site-head{position:relative}
+.site-head .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.logo{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:600}
+.nav a{text-decoration:none}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.nav-sub{background:#ffffff;padding:9px 18px;border-radius:999px;border:1px solid var(--line)}
+.site-foot{border-top:1px solid #f0efee}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px;font-size:15px;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:22px}
+.site-foot a{color:var(--muted)}
+
+/* The sign-up form */
+.form{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:560px}
+.form input{flex:1 1 240px;min-width:0;height:48px;padding:0 18px;font:inherit;font-size:16px;border:1px solid #d6d3d1;border-radius:999px;background:#ffffff;color:var(--ink)}
+.form input:focus{outline:2px solid #6d28d9;outline-offset:2px}
+.btn-ink{height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:#ffffff;font-family:Inter,Arial,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.btn-ink:hover{background:#44403c}
+.link-strong{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:15px;text-decoration:none}
+.fine{margin:12px 0 0;max-width:560px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.fine a{color:var(--muted)}
+
+/* Home: the hero */
+.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:72px}
+.hero-text{flex:1 1 520px;min-width:0}
+.hero h1{margin:0 0 28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:92px;line-height:0.98;letter-spacing:-0.035em}
+.lede{margin:0 0 30px;max-width:540px;font-size:19px;line-height:1.6;color:var(--body)}
+.art{flex:1 1 520px;min-width:0;display:flex;justify-content:center}
+.art-in{position:relative;width:560px;max-width:100%;height:540px}
+.panel{position:absolute;right:0;top:0;width:430px;max-width:80%;padding:20px 22px;background:#ffffff;border-radius:12px;box-shadow:0 24px 60px rgba(28,25,23,0.16)}
+.panel h2{margin:0 0 14px;font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;color:var(--muted)}
+.panel-row{display:block;padding:12px 0;border-top:1px solid #f0efee;text-decoration:none}
+.panel-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:Inter,Arial,sans-serif;font-size:12px;color:var(--muted)}
+.panel-meta .pill{font-size:11px;padding:2px 9px}
+.panel-claim{display:block;margin-top:8px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:15px;line-height:1.3}
+.phone{position:absolute;left:0;top:110px;display:block;width:250px;padding:12px;background:#ffffff;border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(28,25,23,0.22);text-decoration:none;color:var(--ink)}
+.phone:hover{color:var(--ink)}
+.phone span{display:block}
+.phone-screen{border:1px solid #f0efee;border-radius:20px;overflow:hidden}
+.phone-mast{padding:10px 14px;background:#6d28d9;color:#ffffff;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:0.04em}
+.phone-body{padding:14px}
+.kicker,.kicker-r{margin:0 0 4px;font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--muted)}
+.kicker-r{margin:0;font-size:9px;color:inherit}
+.phone-claim{margin:0 0 12px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:16px;line-height:1.25}
+.phone-rating{padding:10px 12px;border-radius:8px}
+.phone-rating strong{display:block;margin-top:2px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;line-height:1}
+.phone .bars{display:flex;gap:2px;margin:12px 0 6px}
+.phone .bars span{flex:1;height:9px;border-radius:2px}
+.phone-foot{font-family:Inter,Arial,sans-serif;font-size:10px;color:var(--muted)}
+
+/* Home: the three points, the ratings, recent claims */
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;padding-top:40px;padding-bottom:64px}
+.point{padding-top:18px;border-top:2px solid #6d28d9}
+.point-2{border-top-color:#5eead4}
+.point-3{border-top-color:#fcd34d}
+.point h2{margin:0 0 10px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px}
+.point p{margin:0;font-size:17px;line-height:1.6;color:var(--body)}
+.band-soft{background:var(--soft);border-top:1px solid #f0efee}
+.section{padding-top:64px;padding-bottom:72px}
+.h-big{margin:0 0 10px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:48px;line-height:1.05;letter-spacing:-0.02em}
+.sub{margin:0 0 32px;max-width:640px;font-size:18px;line-height:1.55;color:var(--body)}
+.scale{display:flex;gap:4px;margin-bottom:18px}
+.scale span{flex:1;height:16px;border-radius:4px}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.defs p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--body)}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.claims-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:28px}
+.claims-head .h-big{margin:0}
+.claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.claim-card{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:18px;background:#f5f5f4;text-decoration:none;color:var(--ink)}
+.claim-card:hover{background:#efeeec;color:var(--ink)}
+.claim-meta{font-family:Inter,Arial,sans-serif;font-size:14px;color:var(--muted)}
+.claim-text{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:23px;line-height:1.25}
+.claim-card .pill{align-self:flex-start;padding:5px 14px;font-size:13px}
+
+/* The sign-up band above the footer, on every page but home and the issues */
+.signup-band{background:linear-gradient(115deg,#ede9fe 0%,#ccfbf1 55%,#fef3c7 100%)}
+.signup-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding-top:52px;padding-bottom:52px}
+.signup-band h2{margin:0;max-width:520px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-0.02em}
+.band-form{flex:1 1 420px;max-width:560px}
+
+/* Pages of text, the archive and corrections */
+.page{max-width:760px;margin:0 auto;padding:56px 32px 72px}
+.page-wide{max-width:960px}
+.page h1{margin:0 0 18px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:56px;line-height:1.02;letter-spacing:-0.03em}
+.page h2{margin:40px 0 8px;font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:22px}
+.page p,.page li{font-size:18px;line-height:1.65;color:#292524}
+.page ul{padding-left:22px}
+.page li{margin-top:8px}
+.page code{font-size:15px;background:#f5f5f4;padding:1px 5px;border-radius:4px}
+.as-of{margin-top:0;color:var(--muted) !important;font-size:15px !important}
+.page .defs{margin:28px 0 8px}
+.page .defs p{font-size:16px}
+.page .scale{margin-top:28px}
+.rows{margin-top:28px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row:hover .row-claim{color:#6d28d9}
+.row-meta{flex:0 0 160px;font-family:Inter,Arial,sans-serif;font-size:14px;color:var(--muted)}
+.row-text{flex:1 1 360px;min-width:0}
+.row-claim{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:21px;line-height:1.3;color:var(--ink)}
+.row-note{display:block;margin-top:6px;font-size:16px;line-height:1.55;color:var(--body)}
+.empty{color:var(--muted) !important}
+
+/* An issue's page: the email's content in its card */
+.issue-page{padding:28px 12px 64px;background:#f5f5f4}
+.issue-wrap{max-width:680px;margin:0 auto}
+.crumbs{margin:0 0 16px;font-family:Inter,Arial,sans-serif;font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.fix{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:#fef3c7;color:#78350f;font-size:15px;line-height:1.5}
+.fix a{color:#78350f}
+.issue-card{overflow:hidden;background:#ffffff;border-radius:8px;box-shadow:0 18px 50px rgba(28,25,23,0.10)}
+.signup-box{margin-top:30px;padding:18px 20px;background:#eef4f2;border-radius:12px}
+.signup-box h2{margin:0 0 12px;font-family:Manrope,'DM Sans',Arial,sans-serif;font-size:18px;line-height:1.3;font-weight:800;color:#1c2321}
+.signup-box .form{gap:10px}
+.signup-box .fine{font-size:13px}
+
+/* Phones */
+@media (max-width:900px){
+.art-in{height:auto}
+.panel{display:none}
+.phone{position:static;margin:0 auto}
+}
+@media (max-width:640px){
+.wrap{padding-left:20px;padding-right:20px}
+.hero{padding-top:36px;padding-bottom:48px;gap:32px}
+.wash{height:440px}
+.hero h1{font-size:52px}
+.lede{font-size:18px}
+.h-big{font-size:36px}
+.page{padding:40px 20px 56px}
+.page h1{font-size:40px}
+.signup-band h2{font-size:28px}
+.row-meta{flex-basis:100%}
+.claim-text{font-size:21px}
+}
+
+/* Generated by site.py from templates/issue-template.html. Do not edit here. */
+.pill-verified,.fill-verified{background-color:#6d28d9;color:#ffffff;border:1px solid #6d28d9}
+.pill-supported,.fill-supported{background-color:#ede9fe;color:#4c1d95;border:1px solid #ede9fe}
+.pill-circumstantial,.fill-circumstantial{background-color:#ccfbf1;color:#134e4a;border:1px solid #ccfbf1}
+.pill-unverified,.fill-unverified{background-color:#e5e7eb;color:#1f2937;border:1px solid #e5e7eb}
+.pill-misleading,.fill-misleading{background-color:#fef3c7;color:#78350f;border:1px solid #fef3c7}
+.pill-false,.fill-false{background-color:#1c1917;color:#ffffff;border:1px solid #57534e}
+.bar-verified{background-color:#6d28d9}
+.bar-supported{background-color:#c4b5fd}
+.bar-circumstantial{background-color:#5eead4}
+.bar-unverified{background-color:#9ca3af}
+.bar-misleading{background-color:#fcd34d}
+.bar-false{background-color:#1c1917}
+@media screen and (min-width:600px){
+.rw{font-size:56px !important}
+}
+@media screen and (max-width:480px){
+.outer-td{padding:12px 6px !important}
+.mast-name{display:block !important;width:auto !important;padding:14px 18px 2px !important}
+.mast-meta{display:block !important;width:auto !important;text-align:left !important;padding:0 18px 14px !important}
+.body-td{padding:22px 18px 0 !important}
+.col{display:block !important;width:auto !important;padding:0 !important}
+.foot{padding:24px 18px 26px !important}
+}
