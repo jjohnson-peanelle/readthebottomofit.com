@@ -12,7 +12,11 @@
 <meta property="og:title" content="The Bottom of It">
 <meta property="og:description" content="One viral claim a day. What&#x27;s verified and what isn&#x27;t. Each claim broken into the questions you would ask, each answer rated against the evidence, every source listed with its stake.">
 <meta property="og:url" content="https://readthebottomofit.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://readthebottomofit.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bottom of It: One viral claim a day. What&#x27;s verified and what isn&#x27;t.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@700;800&amp;display=swap">
@@ -37,6 +41,8 @@
 
 <a href="/corrections/">Corrections</a>
 
+<a href="/about/">About</a>
+
 <a class="nav-sub" href="#subscribe">Subscribe ›</a>
 </nav>
 </div>
@@ -46,9 +52,13 @@
 <div class="hero-text">
 <h1>One viral claim a day. <span class="grad">What's verified and what isn't.</span></h1>
 <p class="lede">Each issue takes one claim that is spreading, breaks it into the questions you would ask, and rates every answer against the evidence. No opinion on who is right: the work is shown.</p>
+<p class="by">By <a href="/about/">Jeromy Johnson</a></p>
 <form class="form" action="https://app.kit.com/forms/10297207/subscriptions" method="post">
 <label class="sr" for="email-home">Email address</label>
 <input id="email-home" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+<input type="hidden" name="host" value="">
+<input type="hidden" name="search" value="">
+<input type="hidden" name="referrer" value="">
 <button class="btn-ink" type="submit">Subscribe free ›</button>
 
 <a class="link-strong" href="/how-we-rate/">How we rate ›</a>
@@ -139,10 +149,20 @@
 
 <a href="/corrections/">Corrections</a>
 
+<a href="/about/">About</a>
+
 <a href="/privacy/">Privacy</a>
 
 </nav>
 </div>
 </footer>
+<script>
+// Where a reader signed up from, for Kit: this page's address, its utm_ tags and the page that sent the
+// reader, in the fields Kit's own form script sends (form.html). Nothing is stored or sent anywhere else.
+document.querySelectorAll("form.form").forEach(function (f) {
+  var set = function (name, value) { var el = f.elements.namedItem(name); if (el) el.value = value; };
+  set("host", location.href); set("search", location.search); set("referrer", document.referrer);
+});
+</script>
 </body>
 </html>

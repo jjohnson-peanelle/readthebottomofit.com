@@ -12,7 +12,11 @@
 <meta property="og:title" content="How we rate">
 <meta property="og:description" content="The six ratings The Bottom of It uses, what each one means, and how every issue is made.">
 <meta property="og:url" content="https://readthebottomofit.com/how-we-rate/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://readthebottomofit.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bottom of It: One viral claim a day. What&#x27;s verified and what isn&#x27;t.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@700;800&amp;display=swap">
@@ -36,6 +40,8 @@
 <a href="/how-we-rate/" aria-current="page">How we rate</a>
 
 <a href="/corrections/">Corrections</a>
+
+<a href="/about/">About</a>
 
 <a class="nav-sub" href="#subscribe">Subscribe ›</a>
 </nav>
@@ -75,6 +81,9 @@
 <form class="form" action="https://app.kit.com/forms/10297207/subscriptions" method="post">
 <label class="sr" for="email-band">Email address</label>
 <input id="email-band" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+<input type="hidden" name="host" value="">
+<input type="hidden" name="search" value="">
+<input type="hidden" name="referrer" value="">
 <button class="btn-ink" type="submit">Subscribe free ›</button>
 
 </form>
@@ -93,10 +102,20 @@
 
 <a href="/corrections/">Corrections</a>
 
+<a href="/about/">About</a>
+
 <a href="/privacy/">Privacy</a>
 
 </nav>
 </div>
 </footer>
+<script>
+// Where a reader signed up from, for Kit: this page's address, its utm_ tags and the page that sent the
+// reader, in the fields Kit's own form script sends (form.html). Nothing is stored or sent anywhere else.
+document.querySelectorAll("form.form").forEach(function (f) {
+  var set = function (name, value) { var el = f.elements.namedItem(name); if (el) el.value = value; };
+  set("host", location.href); set("search", location.search); set("referrer", document.referrer);
+});
+</script>
 </body>
 </html>
